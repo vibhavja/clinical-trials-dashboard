@@ -1,32 +1,38 @@
-# React + TypeScript + Vite
+# Clinical Trial Pipeline & Safety Alerts Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An interactive React + TypeScript dashboard for monitoring clinical trial pipelines, tracking enrollment health, and filtering studies across statuses, phases, condition categories, and countries.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **KPI Alert Cards** — Real-time summary metrics with dynamic status badges:
+  * **Total Active Trials** (`Recruiting`, `Active_Not_Recruiting`, `Enrolling_By_Invitation`)
+  * **Low Enrollment Warnings** (`Recruiting` trials with `< 50` non-null participants)
+  * **Terminated / Suspended** (`Terminated` and `Suspended` studies requiring safety or stop-reason review)
+* **Advanced Filtering & Search** — Filter simultaneously by free-text search (NCT ID, title, condition, intervention, sponsor, category, country), status, phase, condition category, country, industry-sponsored flag, and posted results.
+* **Multi-Value Data Parsing** — Splits comma-separated phases and semicolon-separated country lists into individual tokens for accurate filtering and pill-tag display inside the table.
+* **Type-Safe Architecture** — Built with strict TypeScript interfaces and memoized filtering/KPI calculations.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **React 19** + **TypeScript**
+* **Vite**
+* **lucide-react** for iconography
 
-## Expanding the Oxlint configuration
+## Project Structure
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+```text
+clinical-trials-dashboard/
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── src/
+    ├── App.tsx
+    ├── components/
+    │   ├── AlertCard.tsx
+    │   ├── SearchFilterBar.tsx
+    │   └── StatusBadge.tsx
+    ├── data/
+    │   └── trials.json
+    └── types/
+        └── trials.ts
